@@ -1,54 +1,46 @@
 # 🫁 Pneumonia Detection System
 
-## 📌 Overview
+An AI-powered web application for detecting pneumonia from chest X-ray images using Deep Learning and Grad-CAM visualization.
 
-This project is a deep learning-based web application that detects pneumonia from chest X-ray images using DenseNet121.
+---
 
 ## 🚀 Features
 
-* Binary classification (NORMAL / PNEUMONIA)
-* Grad-CAM visualization (model explainability)
-* Infection area estimation (%)
-* Severity classification (Mild / Moderate / Severe)
-* Streamlit web interface
+- ✅ Binary Classification (Normal vs Pneumonia)
+- 🔥 Grad-CAM Heatmap Visualization (Explainability)
+- 📊 Infection Area Estimation (%)
+- ⚠ Severity Classification (Mild / Moderate / Severe)
+- 📈 Confidence Score Display
+- 🌐 Streamlit Web Interface
 
-## 🧠 Model
+---
 
-* Architecture: DenseNet121
-* Input size: 224x224
-* Output: Binary classification
+## 🧠 Model Details
 
-## 📊 Explainability
+- Model: DenseNet121 (Transfer Learning)
+- Input Size: 224x224
+- Output: Binary Classification
 
-Grad-CAM is used to highlight regions influencing the model’s prediction.
+---
+
+## 🖼️ Screenshots
+
+### 🔹 Home Screen
+![Home](assets/home.png)
+
+### 🔹 Normal Prediction
+![Normal](assets/normal_result.png)
+
+### 🔹 Pneumonia Detection with Grad-CAM
+![Pneumonia](assets/pneumonia_result.png)
+
+---
 
 ## ⚙️ Installation
 
 ```bash
+git clone https://github.com/gvasu-2023/pneumonia-detection.git
+cd pneumonia-detection
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-## ▶️ Run App
-
-```bash
-streamlit run app/app.py
-```
-
-## 📷 Usage
-
-Upload a chest X-ray image and get:
-
-* Prediction
-* Confidence
-* Heatmap visualization
-* Severity analysis
-
-## 🎯 Future Improvements
-
-* PDF medical report generation
-* Multi-image comparison
-* Cloud deployment
-
-## 👨‍💻 Author
-
-Vasu
