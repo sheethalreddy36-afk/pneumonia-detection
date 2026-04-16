@@ -16,9 +16,10 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.predict import predict_image, get_model
 from src.gradcam import generate_gradcam, calculate_infection_severity
 
-
+def resize_display_image(image, size=(224, 224)):
+    return image.resize(size)
 # ─────────────────────────────────────────────
-# UI
+# PAGE CONFIG
 # ─────────────────────────────────────────────
 st.set_page_config(
     page_title="Pneumonia Detection",
@@ -26,11 +27,25 @@ st.set_page_config(
     layout="centered"
 )
 
-st.title("🫁 Pneumonia Detection System")
-st.write("Upload a chest X-ray image to detect **NORMAL** or **PNEUMONIA**.")
+# ─────────────────────────────────────────────
+# HEADER (Improved)
+# ─────────────────────────────────────────────
+st.markdown("""
+<h1 style='text-align: center;'>🫁 Pneumonia Detection System</h1>
+<p style='text-align: center; color: gray; font-size:18px;'>
+AI-based analysis of chest X-ray images
+</p>
+<hr>
+""", unsafe_allow_html=True)
+
+
+# ─────────────────────────────────────────────
+# UPLOAD SECTION
+# ─────────────────────────────────────────────
+st.markdown("### 📤 Upload X-ray Image")
 
 uploaded_file = st.file_uploader(
-    "Upload X-ray Image",
+    "",
     type=["jpg", "jpeg", "png"]
 )
 
@@ -49,38 +64,56 @@ if uploaded_file is not None:
             model = get_model()
             overlay, heatmap = generate_gradcam(image, model)
 
-            # Calculate severity
             percentage, severity = calculate_infection_severity(heatmap)
 
-        # Display images
+        st.markdown("---")
+
+        # ─────────────────────────────────────
+        # IMAGE DISPLAY (SIDE-BY-SIDE)
+        # ─────────────────────────────────────
         col1, col2 = st.columns(2)
 
+        display_original = resize_display_image(image)
+        display_overlay = resize_display_image(Image.fromarray((overlay * 255).astype("uint8")))
+        col1, col2 = st.columns(2)
         with col1:
-            st.image(image, caption="Original", use_column_width=True)
-
+            st.markdown("### 🖼️ Original Image")
+            st.image(display_original, width=300)
         with col2:
-            st.image(overlay, caption="Grad-CAM", use_column_width=True)
+            st.markdown("### 🔥 Grad-CAM Heatmap")
+            st.image(display_overlay, width=300)    
 
-        # Prediction result
+        st.markdown("---")
+
+        # ─────────────────────────────────────
+        # RESULT SECTION (CARD STYLE)
+        # ─────────────────────────────────────
+        st.markdown("## 📊 Analysis Result")
+
+        # Prediction
         if label == "PNEUMONIA":
             st.error(f"🛑 Prediction: {label}")
         else:
             st.success(f"✅ Prediction: {label}")
 
-        st.info(f"Confidence: {confidence * 100:.2f}%")
+        # Confidence
+        st.markdown("### Confidence Score")
+        st.progress(int(confidence * 100))
+        st.write(f"{confidence * 100:.2f}%")
 
-        # ─────────────────────────────────────────────
-        # 🔥 FIXED LOGIC (IMPORTANT)
-        # ─────────────────────────────────────────────
+        # Severity (only if pneumonia)
         if label == "PNEUMONIA":
-            st.info(f"Infection Area: {percentage:.2f}%")
+            st.markdown("### Infection Area")
+            st.write(f"{percentage:.2f}%")
+
+            st.markdown("### Severity Level")
 
             if severity == "Severe":
-                st.error(f"Severity: {severity}")
+                st.error(severity)
             elif severity == "Moderate":
-                st.warning(f"Severity: {severity}")
+                st.warning(severity)
             else:
-                st.success(f"Severity: {severity}")
+                st.success(severity)
         else:
             st.info("No infection detected (Normal case)")
 
