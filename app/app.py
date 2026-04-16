@@ -37,7 +37,7 @@ AI-based analysis of chest X-ray images
 </p>
 <hr>
 """, unsafe_allow_html=True)
-
+st.warning("⚠ This tool is for educational purposes only and not for clinical diagnosis.")
 
 # ─────────────────────────────────────────────
 # UPLOAD SECTION
@@ -84,7 +84,7 @@ if uploaded_file is not None:
             st.image(display_overlay, width=300)    
 
         st.markdown("---")
-
+        st.caption("Grad-CAM highlights the regions in the X-ray that influenced the model's decision.")
         # ─────────────────────────────────────
         # RESULT SECTION (CARD STYLE)
         # ─────────────────────────────────────
